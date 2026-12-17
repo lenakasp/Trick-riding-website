@@ -1,0 +1,926 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wild & Free | Trick Riding</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f7f2e9;
+    color: #30251c;
+}
+
+/* NAVIGATION */
+
+header {
+    background: #30251c;
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    letter-spacing: 3px;
+    color: #d8b77b;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d8b77b;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    background:
+    linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1800&q=85");
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 21px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.hero a {
+    display: inline-block;
+    padding: 15px 30px;
+    background: #a47742;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.hero a:hover {
+    background: #79532d;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 80px 9%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    color: #76512f;
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin: 0 auto 45px;
+    max-width: 750px;
+    line-height: 1.8;
+    color: #65594d;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.about-text h2 {
+    font-size: 36px;
+    color: #76512f;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    line-height: 1.9;
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+/* CARDS */
+
+.styles {
+    background: #e9dfcf;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #fffaf2;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+    transition: transform .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card h3 {
+    color: #76512f;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+/* HORSE BREEDS */
+
+.breeds {
+    background: #f7f2e9;
+}
+
+.breed-note {
+    max-width: 850px;
+    margin: 45px auto 0;
+    padding: 30px;
+    background: #e9dfcf;
+    border-left: 5px solid #a47742;
+    line-height: 1.9;
+}
+
+.breed-note h3 {
+    color: #76512f;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+/* EQUIPMENT */
+
+.equipment-list {
+    max-width: 850px;
+    margin: auto;
+}
+
+.equipment-item {
+    padding: 22px;
+    border-bottom: 1px solid #cbbda9;
+}
+
+.equipment-item h3 {
+    color: #76512f;
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.equipment-item p {
+    line-height: 1.7;
+}
+
+/* SAFETY */
+
+.safety {
+    background: #30251c;
+    color: white;
+    text-align: center;
+}
+
+.safety .section-title {
+    color: #d8b77b;
+}
+
+.safety p {
+    max-width: 800px;
+    margin: 15px auto;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.safety-box {
+    background: #493a2e;
+    padding: 25px;
+    margin: 30px auto 0;
+    max-width: 750px;
+    border-left: 4px solid #d8b77b;
+    text-align: left;
+}
+
+.safety-box p {
+    margin: 12px 0;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.025);
+}
+
+.gallery-landscape {
+    grid-template-columns: 1fr;
+    max-width: 900px;
+    margin: 0 auto 25px;
+}
+
+.gallery-landscape img,
+.gallery-portrait img {
+    height: auto;
+    object-fit: contain;
+}
+
+.gallery-portrait {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    background: #e9dfcf;
+}
+
+.contact p {
+    margin: 15px auto 25px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.contact a {
+    display: inline-block;
+    padding: 15px 30px;
+    background: #76512f;
+    color: white;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    background: #493a2e;
+}
+
+/* FOOTER */
+
+footer {
+    background: #30251c;
+    color: #e9dfcf;
+    text-align: center;
+    padding: 30px;
+    line-height: 1.8;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 950px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-landscape {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-portrait {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+}
+
+@media(max-width: 400px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">WILD & FREE</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#styles">Styles</a>
+        <a href="#breeds">Horse Breeds</a>
+        <a href="#equipment">Equipment</a>
+        <a href="#safety">Safety</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>WILD & FREE</h1>
+
+        <p>
+            Discover the incredible world of trick riding.
+            A unique equestrian art that celebrates horses,
+            horsemanship, athleticism, and tradition.
+        </p>
+
+        <a href="#about">EXPLORE THE WORLD</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="about">
+
+        <img
+        src="https://images.unsplash.com/photo-1534307677504-2c4f8c6a1b9c?auto=format&fit=crop&w=1000&q=80"
+        alt="Horse in an outdoor setting">
+
+        <div class="about-text">
+
+            <h2>What Is Trick Riding?</h2>
+
+            <p>
+                Trick riding is a specialized form of equestrian
+                performance that combines horseback riding,
+                athletic ability, balance, and showmanship.
+            </p>
+
+            <p>
+                Riders perform choreographed movements and
+                impressive athletic displays while working
+                in partnership with their horses.
+            </p>
+
+            <p>
+                Trick riding has a long history connected to
+                traveling performers, rodeos, and Western
+                equestrian traditions.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TRICK RIDING STYLES -->
+
+<section class="styles" id="styles">
+
+    <h2 class="section-title">The World of Trick Riding</h2>
+
+    <p class="section-subtitle">
+        Trick riding has developed into several different
+        performance styles, each with its own history,
+        presentation, and personality.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <img
+            src="images/pexels-coldbeer-277046249-19951652.jpg"
+            alt="Horse and rider performing at a rodeo">
+
+            <div class="card-content">
+                <h3>Western Trick Riding</h3>
+
+                <p>
+                    A traditional performance style associated
+                    with rodeos, Western culture, and historic
+                    horseback entertainment.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img
+            src="images/pexels-juan-pablo-mayorga-vasquez-313369852-13581741.jpg"
+            alt="Rider performing on horseback in front of spectators">
+
+            <div class="card-content">
+                <h3>Show Performance</h3>
+
+                <p>
+                    A theatrical presentation that combines
+                    music, costumes, choreography, and
+                    equestrian showmanship.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img
+            src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=800&q=80"
+            alt="Beautiful countryside">
+
+            <div class="card-content">
+                <h3>Equestrian Entertainment</h3>
+
+                <p>
+                    A form of live entertainment that celebrates
+                    the connection between horse and rider
+                    through carefully planned performances.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HORSE BREEDS -->
+
+<section class="breeds" id="breeds">
+
+    <h2 class="section-title">Horse Breeds for Trick Riding</h2>
+
+    <p class="section-subtitle">
+        Different horse breeds have unique characteristics.
+        In trick riding, a horse's temperament, athleticism,
+        training, and partnership with its rider are especially
+        important.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <img
+            src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=800&q=85"
+            alt="Horse outdoors">
+
+            <div class="card-content">
+
+                <h3>American Quarter Horse</h3>
+
+                <p>
+                    Quarter Horses are known for their athleticism,
+                    versatility, and calm working personalities.
+                    They are commonly seen in Western riding
+                    disciplines.
+                </p>
+
+                <p>
+                    <strong>Notable qualities:</strong>
+                    Athletic, versatile, and responsive.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img
+            src="images/pexels-julissapires-5424231.jpg"
+            alt="American Paint Horse standing in a field">
+
+            <div class="card-content">
+
+                <h3>American Paint Horse</h3>
+
+                <p>
+                    Paint Horses are recognized for their
+                    beautiful coat patterns and versatility.
+                    They are popular in many Western
+                    equestrian activities.
+                </p>
+
+                <p>
+                    <strong>Notable qualities:</strong>
+                    Versatility, athletic ability, and
+                    distinctive markings.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img
+            src="images/pexels-philippe-serrand-337910945-19889807.jpg"
+            alt="Appaloosa horse grazing in the mountains">
+
+            <div class="card-content">
+
+                <h3>Appaloosa</h3>
+
+                <p>
+                    Appaloosas are famous for their spotted
+                    coat patterns. They are versatile horses
+                    with a long history in Western riding.
+                </p>
+
+                <p>
+                    <strong>Notable qualities:</strong>
+                    Distinctive appearance, versatility,
+                    and endurance.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img
+            src="images/pexels-balazsimon-13128693.jpg"
+            alt="Brown Morgan Horse">
+
+            <div class="card-content">
+
+                <h3>Morgan Horse</h3>
+
+                <p>
+                    Morgan Horses are known for their strength,
+                    stamina, intelligence, and willingness
+                    to work with people.
+                </p>
+
+                <p>
+                    <strong>Notable qualities:</strong>
+                    Strength, stamina, and versatility.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img
+            src="images/pexels-tkirkgoz-19808574.jpg"
+            alt="Mustang herd with several coat colors">
+
+            <div class="card-content">
+
+                <h3>Mustang</h3>
+
+                <p>
+                    Mustangs are known for their hardiness
+                    and adaptability. Individual Mustangs
+                    can have different temperaments and
+                    training backgrounds.
+                </p>
+
+                <p>
+                    <strong>Notable qualities:</strong>
+                    Hardiness, adaptability, and athletic potential.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img
+            src="images/pexels-agrosales-33777306.jpg"
+            alt="Bay horse grazing in a field">
+
+            <div class="card-content">
+
+                <h3>Thoroughbred</h3>
+
+                <p>
+                    Thoroughbreds are known for their athleticism
+                    and speed. Their suitability for performance
+                    work depends on their individual health,
+                    temperament, and training.
+                </p>
+
+                <p>
+                    <strong>Notable qualities:</strong>
+                    Athleticism, stamina, and speed.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="breed-note">
+
+        <h3>What Makes a Good Trick-Riding Horse?</h3>
+
+        <p>
+            There is no single perfect breed for trick riding.
+            A suitable horse needs excellent health, a steady
+            temperament, appropriate conditioning, and
+            specialized professional training. The horse's
+            comfort and welfare should always come first.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- EQUIPMENT -->
+
+<section id="equipment">
+
+    <h2 class="section-title">Equipment & Gear</h2>
+
+    <p class="section-subtitle">
+        Equipment is an important part of equestrian
+        performance. Properly fitted, professionally
+        inspected gear helps support horse and rider safety.
+    </p>
+
+    <div class="equipment-list">
+
+        <div class="equipment-item">
+
+            <h3>Western Saddle</h3>
+
+            <p>
+                A properly fitted saddle designed for the
+                discipline and the individual horse.
+            </p>
+
+        </div>
+
+        <div class="equipment-item">
+
+            <h3>Protective Helmet</h3>
+
+            <p>
+                An appropriately certified and fitted riding
+                helmet is an essential part of rider protection.
+            </p>
+
+        </div>
+
+        <div class="equipment-item">
+
+            <h3>Riding Boots</h3>
+
+            <p>
+                Equestrian boots designed to provide appropriate
+                support and help prevent the foot from becoming
+                caught in the stirrup.
+            </p>
+
+        </div>
+
+        <div class="equipment-item">
+
+            <h3>Bridle & Tack</h3>
+
+            <p>
+                Properly fitted tack helps support communication
+                and control between horse and rider.
+            </p>
+
+        </div>
+
+        <div class="equipment-item">
+
+            <h3>Performance Clothing</h3>
+
+            <p>
+                Western-inspired performance outfits often
+                reflect the history and personality of
+                trick riding.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SAFETY -->
+
+<section class="safety" id="safety">
+
+    <h2 class="section-title">Safety Comes First</h2>
+
+    <p>
+        Trick riding is a highly specialized equestrian
+        discipline that requires extensive professional
+        instruction, preparation, and experience.
+    </p>
+
+    <p>
+        The health, comfort, and well-being of the horse
+        should always be a priority. Horses should never
+        be pressured into performances they are not
+        prepared or comfortable to participate in.
+    </p>
+
+    <div class="safety-box">
+
+        <h3>Important Safety Reminders</h3>
+
+        <p>• Work only with qualified equestrian professionals.</p>
+
+        <p>• Use properly fitted protective equipment.</p>
+
+        <p>• Ensure horses receive appropriate veterinary care.</p>
+
+        <p>
+            • Never attempt advanced riding stunts without
+            specialized professional training.
+        </p>
+
+        <p>• Prioritize the horse's welfare at all times.</p>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+    <h2 class="section-title">The Equestrian Gallery</h2>
+
+    <p class="section-subtitle">
+        A celebration of horses, Western traditions,
+        and the beauty of equestrian life.
+    </p>
+
+    <div class="gallery gallery-landscape">
+        <img
+        src="images/pexels-coldbeer-277046249-39016567.jpg"
+        alt="Equestrian riding photography">
+    </div>
+
+    <div class="gallery gallery-portrait">
+        <img
+        src="images/pexels-ericka-sanchez-1098642631-34010841.jpg"
+        alt="Equestrian photography">
+
+        <img
+        src="images/pexels-tima-miroshnichenko-5088030.jpg"
+        alt="Trick riding photography">
+
+        <img
+        src="images/pexels-tima-miroshnichenko-5088034.jpg"
+        alt="Horse and rider photography">
+
+        <img
+        src="images/pexels-tima-miroshnichenko-5088037%20(1).jpg"
+        alt="Equestrian action photography">
+    </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Stay Connected</h2>
+
+    <p>
+        Interested in learning more about the world of
+        trick riding and equestrian performance?
+        Explore the resources below and discover more
+        about this amazing equestrian tradition.
+    </p>
+
+    <a href="https://www.fei.org/" target="_blank"
+    rel="noopener noreferrer">
+        EXPLORE EQUESTRIAN SPORTS
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>WILD & FREE</h2>
+
+    <p>
+        Celebrating horses, horsemanship & Western tradition.
+    </p>
+
+    <p>© 2026 Wild & Free | Equestrian Website</p>
+
+</footer>
+
+</body>
+</html>
